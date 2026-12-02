@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Public Transport Smart Security | Smart Hoarding</title>
+<style>
+:root{--navy:#0b1730;--blue:#1769e0;--cyan:#20c5d8;--ink:#17243b;--muted:#68758a;--bg:#f2f6fc;--white:#fff;--green:#16a36a;--red:#dc3545;--line:#e5ebf4;--shadow:0 14px 40px rgba(17,42,82,.10)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh}
+.topbar{background:linear-gradient(110deg,#09152c,#123b73 70%,#087f9d);color:white;padding:17px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#27d4e3,#1769e0);display:grid;place-items:center;font-size:24px;box-shadow:0 6px 18px #0003}.brand h1{font-size:19px;margin:0;letter-spacing:.3px}.brand p{font-size:11px;margin:4px 0 0;color:#c6dcf7;letter-spacing:1.2px}
+.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.pill{border:1px solid #ffffff45;background:#ffffff14;color:white;border-radius:30px;padding:9px 13px;font-size:12px}.status-dot{display:inline-block;width:8px;height:8px;background:#35e69a;border-radius:50%;margin-right:6px;box-shadow:0 0 0 4px #35e69a25}
+.layout{max-width:1440px;margin:auto;padding:24px 4%;display:grid;grid-template-columns:235px 1fr;gap:22px}
+.sidebar{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:17px;height:max-content;box-shadow:var(--shadow);position:sticky;top:15px}
+.side-label{font-size:10px;color:#9aa6b8;font-weight:800;letter-spacing:1.4px;margin:8px 10px 12px}.navbtn{width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:#526078;padding:12px;border-radius:11px;text-align:left;margin:3px 0;font-weight:650;font-size:13px}.navbtn span{font-size:18px;width:23px;text-align:center}.navbtn.active,.navbtn:hover{background:#eaf2ff;color:#145dcc}.side-note{margin-top:22px;padding:13px;border-radius:12px;background:#f1f7ff;font-size:11px;color:#61718a;line-height:1.55}
+main{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:2px 0 19px;flex-wrap:wrap}.welcome h2{font-size:25px;margin:0 0 6px}.welcome p{margin:0;color:var(--muted);font-size:13px}.clock{font-size:12px;color:#53647c;background:white;padding:10px 13px;border-radius:11px;border:1px solid var(--line)}
+.hero{background:linear-gradient(110deg,#0c1d3b,#13549a 68%,#0b9eb0);border-radius:20px;padding:24px;color:white;display:grid;grid-template-columns:1.25fr .75fr;gap:18px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff24;border-radius:50%;right:8%;top:-145px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.8px;color:#8ce9f0}.hero h3{font-size:25px;margin:9px 0}.hero p{font-size:13px;color:#d0e4fa;line-height:1.6;max-width:550px}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:750;font-size:12px}.btn-primary{background:#fff;color:#124e9a}.btn-glass{background:#ffffff1b;color:white;border:1px solid #ffffff4a}.hero-screen{align-self:center;background:#071a31aa;border:1px solid #ffffff35;border-radius:15px;padding:15px;z-index:1}.screen-head{display:flex;justify-content:space-between;color:#9fd8f4;font-size:10px;letter-spacing:1px}.screen-ad{margin-top:13px;border-radius:10px;padding:15px;background:linear-gradient(120deg,#f8c66a,#ef865b);color:#34220f;min-height:110px}.screen-ad strong{display:block;font-size:19px}.screen-ad small{font-size:11px}.screen-foot{display:flex;justify-content:space-between;color:#c7e1f6;font-size:10px;margin-top:11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:17px 0}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 5px 18px #18365c08}.stat-top{display:flex;justify-content:space-between;color:#78869a;font-size:11px}.stat-icon{font-size:19px}.stat strong{display:block;font-size:23px;margin:9px 0 3px}.stat small{color:#8290a3;font-size:10px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px}.section-head h3{margin:0;font-size:16px}.section-head small{color:#8793a5;font-size:11px}
+.content-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:15px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 5px 20px #18365c08}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.panel-title h4{margin:0;font-size:14px}.tag{font-size:10px;border-radius:20px;padding:6px 9px;background:#eaf8f2;color:#168557;font-weight:800}
+.bus-row{display:grid;grid-template-columns:60px 1fr auto;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid #edf1f6}.bus-row:last-child{border:0}.bus-no{background:#edf4ff;color:#155ac0;border-radius:9px;text-align:center;padding:10px 4px;font-weight:850;font-size:13px}.bus-info strong{font-size:12px;display:block}.bus-info small{font-size:10px;color:#8491a4;display:block;margin-top:4px}.arrival{text-align:right}.arrival strong{font-size:15px;color:#12835d;display:block}.arrival small{font-size:9px;color:#8995a7}
+.chat-panel{display:flex;flex-direction:column;min-height:320px}.chat-window{background:#f6f9fe;border-radius:12px;padding:12px;height:205px;overflow:auto;display:flex;flex-direction:column;gap:9px}.bubble{max-width:88%;padding:10px 12px;border-radius:12px;font-size:11px;line-height:1.5}.bot{background:white;border:1px solid #e7edf6;align-self:flex-start;border-bottom-left-radius:4px}.user{background:#1769e0;color:white;align-self:flex-end;border-bottom-right-radius:4px}.chat-compose{display:flex;gap:7px;margin-top:10px}.chat-compose input,.searchbox input{min-width:0;flex:1;border:1px solid #dfe7f1;border-radius:10px;padding:11px;font-size:11px;outline:none}.chat-compose input:focus,.searchbox input:focus{border-color:#1769e0}.send,.mic{border:0;border-radius:10px;background:#1769e0;color:white;padding:0 13px;font-size:15px}.mic{background:#eaf2ff;color:#1769e0}.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.quick button{border:1px solid #dfe8f5;background:white;border-radius:20px;padding:6px 9px;color:#52647e;font-size:9px}
+.searchbox{display:flex;gap:8px}.searchbox button{border:0;background:#1769e0;color:white;border-radius:10px;padding:0 15px;font-size:11px;font-weight:700}.route-result{margin-top:12px;background:#f3f8ff;border-radius:11px;padding:12px;font-size:11px;line-height:1.6;display:none}.route-result.show{display:block}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.feature{border:1px solid var(--line);background:white;border-radius:14px;padding:15px;text-align:left;transition:.2s}.feature:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#b9d2fa}.feature .ico{font-size:22px}.feature strong{display:block;font-size:12px;margin:8px 0 4px}.feature small{font-size:10px;color:#8390a3;line-height:1.4}
+.emergency{background:linear-gradient(110deg,#fff1f1,#fff);border:1px solid #ffd8d8}.emergency .btn{background:#d93042;color:white}.notice{padding:13px;border-radius:12px;background:#fff8e9;border:1px solid #ffebc4;color:#80602a;font-size:10px;line-height:1.55;margin-top:14px}
+.view{display:none}.view.active{display:block}.footer{text-align:center;padding:20px;color:#95a0b1;font-size:10px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#07152dcc;z-index:10;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{background:white;border-radius:18px;padding:23px;max-width:440px;width:100%;box-shadow:0 25px 70px #0004}.modal h3{margin:0 0 8px}.modal p{font-size:12px;color:#65738a;line-height:1.6}.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.close{background:#edf2f8;color:#33445c}.danger{background:#d93042;color:white}
+.lang-hi .en{display:none}.lang-en .hi{display:none}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;gap:5px;overflow:auto;padding:9px}.side-label,.side-note{display:none}.navbtn{white-space:nowrap;width:auto;margin:0;padding:9px}.navbtn span{width:auto}.content-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.layout{padding:15px 4%}.hero{grid-template-columns:1fr;padding:19px}.hero-screen{display:none}.stats{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:repeat(2,1fr)}.welcome h2{font-size:21px}.brand h1{font-size:16px}.bus-row{grid-template-columns:53px 1fr auto}}
+</style>
+</head>
+<body class="lang-en">
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo">🚌</div><div><h1>PUBLIC TRANSPORT SMART SECURITY</h1><p>AI-ENABLED LIVE SUPPORT HOARDING</p></div></div>
+  <div class="top-actions"><span class="pill"><i class="status-dot"></i> DEMO SYSTEM ONLINE</span><button class="pill" id="languageBtn">हिन्दी / English</button><span class="pill" id="topClock">--:--:--</span></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="side-label">MAIN MENU</div>
+ <button class="navbtn active" data-view="dashboard"><span>▦</span> Dashboard</button>
+ <button class="navbtn" data-view="transport"><span>🚌</span> Bus & Routes</button>
+ <button class="navbtn" data-view="assistant"><span>🤖</span> AI Assistant</button>
+ <button class="navbtn" data-view="safety"><span>🛟</span> Safety Help</button>
+ <button class="navbtn" data-view="advertising"><span>📢</span> Digital Hoarding</button>
+ <div class="side-note">A unified passenger-support display combining transport information, conversational assistance, public safety and digital advertising.</div>
+</aside>
+<main>
+<section class="view active" id="dashboard">
+ <div class="welcome"><div><h2 class="en">Welcome to Smart Bus Stand</h2><h2 class="hi">स्मार्ट बस स्टैंड में आपका स्वागत है</h2><p>One smart screen. Better journeys. Safer passengers.</p></div><div class="clock" id="fullDate">Loading date...</div></div>
+ <div class="hero">
+  <div><div class="eyebrow">SMART CITY • SMART MOBILITY</div><h3 class="en">Your journey, made easier.</h3><h3 class="hi">आपकी यात्रा अब आसान।</h3><p class="en">Ask about buses, routes, platforms or emergency support. Use the touch interface or speak to the assistant.</p><p class="hi">बस, रूट, प्लेटफॉर्म या आपातकालीन सहायता के बारे में पूछें।</p>
+   <div class="hero-actions"><button class="btn btn-primary" onclick="switchView('assistant')">🤖 Ask AI Assistant</button><button class="btn btn-glass" onclick="switchView('transport')">View Bus Schedule →</button></div>
+  </div>
+  <div class="hero-screen"><div class="screen-head"><span>LIVE HOARDING DISPLAY</span><span>● ACTIVE</span></div><div class="screen-ad" id="adDisplay"><small>SMART CITY PARTNER</small><strong>Travel Smart.<br>Travel Safe.</strong><small>Public transport for everyone.</small></div><div class="screen-foot"><span>PUBLIC SERVICE + ADVERTISEMENT</span><span id="adCount">01 / 03</span></div></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><div class="stat-top">BUS ROUTES <span class="stat-icon">🚌</span></div><strong>06</strong><small>Sample demo routes</small></div>
+  <div class="stat"><div class="stat-top">HELP SERVICES <span class="stat-icon">🛟</span></div><strong>24/7</strong><small>Emergency information</small></div>
+  <div class="stat"><div class="stat-top">LANGUAGES <span class="stat-icon">🌐</span></div><strong>02</strong><small>English and Hindi</small></div>
+  <div class="stat"><div class="stat-top">DISPLAY MODE <span class="stat-icon">📺</span></div><strong id="modeStat">AD MODE</strong><small>Interactive demo display</small></div>
+ </div>
+ <div class="content-grid">
+  <div class="panel"><div class="panel-title"><h4>🚌 Upcoming Bus Information</h4><span class="tag">SAMPLE DATA</span></div><div id="miniBusList"></div><div class="notice">Demo note: bus timings shown here are illustrative sample data, not a live transport-authority feed.</div></div>
+  <div class="panel chat-panel"><div class="panel-title"><h4>🤖 Passenger AI Assistant</h4><span class="tag">READY</span></div><div class="chat-window" id="chatWindow"><div class="bubble bot">Hello! Welcome to Smart Bus Stand. Ask me about bus routes, arrival times, platforms or safety help.</div></div><div class="chat-compose"><input id="chatInput" placeholder="Ask: Which bus goes to Noida Sector 18?"><button class="mic" id="micBtn" title="Speak">🎙️</button><button class="send" id="sendBtn">➤</button></div><div class="quick"><button onclick="quickAsk('Show bus timings')">Bus timings</button><button onclick="quickAsk('How can I get emergency help?')">Emergency help</button><button onclick="quickAsk('Bus to Noida')">Find a bus</button></div></div>
+ </div>
+ <div class="section-head"><h3>Passenger Services</h3><small>Touch to open a service</small></div>
+ <div class="feature-grid">
+  <button class="feature" onclick="switchView('transport')"><span class="ico">🚌</span><strong>Bus Information</strong><small>View routes, timings and platforms</small></button>
+  <button class="feature" onclick="switchView('assistant')"><span class="ico">💬</span><strong>AI / NLP Assistant</strong><small>Ask questions in natural language</small></button>
+  <button class="feature" onclick="switchView('safety')"><span class="ico">🚨</span><strong>Emergency Support</strong><small>Find important help numbers</small></button>
+ </div>
+</section>
+<section class="view" id="transport">
+ <div class="welcome"><div><h2>Bus & Route Information</h2><p>Search the sample transport database by destination or route number.</p></div><span class="tag">DEMO TRANSPORT DATA</span></div>
+ <div class="panel"><div class="panel-title"><h4>🔎 Find your bus</h4><small>Try: Noida, Delhi, Sector 18</small></div><div class="searchbox"><input id="routeSearch" placeholder="Enter destination or bus number"><button onclick="searchBus()">Search</button></div><div id="routeResults"></div></div>
+ <div class="section-head"><h3>Available Demo Routes</h3><small>Illustrative schedule</small></div><div class="panel" id="allBusList"></div>
+ <!-- <div class="notice">These route names, platforms and arrival estimates are sample records created for the academic prototype. Connect an authorised transport API/GPS feed for genuine live information.</div> -->
+</section>
+<section class="view" id="assistant">
+ <div class="welcome"><div><h2>AI Passenger Assistant</h2><p>Rule-based NLP demonstration with keyword and intent recognition.</p></div><span class="tag">LOCAL CHATBOT • NO API</span></div>
+ <div class="panel chat-panel"><div class="chat-window" id="bigChat"><div class="bubble bot">Namaste! I can help with bus timings, routes, platforms, language support and emergency information. आप हिंदी में भी पूछ सकते हैं।</div></div><div class="chat-compose"><input id="bigInput" placeholder="Type your question here..."><button class="mic" id="bigMic">🎙️</button><button class="send" id="bigSend">➤</button></div><div class="quick"><button onclick="bigAsk('Which bus goes to Delhi?')">Bus to Delhi</button><button onclick="bigAsk('What is the next bus?')">Next bus</button><button onclick="bigAsk('मुझे आपातकालीन सहायता चाहिए')">आपातकालीन सहायता</button><button onclick="bigAsk('How do I change language?')">Language help</button></div></div>
+ <div class="notice"><b>How the demo chatbot works:</b> It identifies common keywords/intents locally in JavaScript and selects a matching response from the sample data. It does not call an external AI model or send messages to a server.</div>
+</section>
+<section class="view" id="safety">
+ <div class="welcome"><div><h2>Passenger Safety & Emergency Help</h2><p>Public-service information takes priority over advertising.</p></div><span class="tag" style="background:#fff0f1;color:#c32c3d">SAFETY FIRST</span></div>
+ <div class="panel emergency"><div class="panel-title"><h4>🚨 Need immediate help?</h4><span style="font-size:11px;color:#bd4350">Emergency assistance</span></div><p style="font-size:12px;color:#73545a;line-height:1.6">If you are in immediate danger, move to a safe, visible place and contact the appropriate emergency service or nearby transport staff.</p><button class="btn" onclick="openEmergency()">Open Emergency Help</button></div>
+ <div class="section-head"><h3>Important India Helpline Information</h3></div>
+ <div class="feature-grid">
+  <div class="feature"><span class="ico">🚨</span><strong>112 — Emergency</strong><small>National emergency response number</small></div>
+  <div class="feature"><span class="ico">👩</span><strong>181 — Women Helpline</strong><small>Women in distress support (availability may vary by state)</small></div>
+  <div class="feature"><span class="ico">🚑</span><strong>108 — Ambulance</strong><small>Medical emergency service in many states</small></div>
+ </div>
+ <!-- <div class="notice">This prototype displays general helpline information. It does not automatically contact police, ambulance services, bus staff or a control room. Verify local service availability before real-world deployment.</div> -->
+</section>
+<section class="view" id="advertising">
+ <div class="welcome"><div><h2>Digital Hoarding & Content Management</h2><p>Dual-purpose display: public service messages and commercial advertisements.</p></div><span class="tag">DOOH MODULE</span></div>
+ <div class="panel"><div class="panel-title"><h4>📺 Current display preview</h4><span class="tag">ROTATING DEMO</span></div><div id="largeAd" style="border-radius:15px;padding:32px 22px;background:linear-gradient(120deg,#f8c66a,#ef865b);color:#38240e;min-height:190px"><div style="font-size:10px;letter-spacing:2px">SMART CITY PARTNER</div><h2 style="font-size:30px;margin:12px 0">Travel Smart.<br>Travel Safe.</h2><p style="font-size:13px">Public transport for everyone.</p></div><div style="display:flex;gap:8px;margin-top:13px;flex-wrap:wrap"><button class="btn" style="background:#1769e0;color:white" onclick="nextAd()">Next Advertisement →</button><button class="btn" style="background:#edf3fb;color:#34445b" onclick="showPublicMessage()">Show Public-Service Message</button></div></div>
+ <div class="section-head"><h3>Content Strategy</h3></div><div class="feature-grid"><div class="feature"><span class="ico">🛍️</span><strong>Commercial Ads</strong><small>Promotional content in idle mode</small></div><div class="feature"><span class="ico">📣</span><strong>Public Notices</strong><small>Travel alerts and civic information</small></div><div class="feature"><span class="ico">🛡️</span><strong>Safety Priority</strong><small>Emergency messages override ads</small></div></div>
+</section>
+<div class="footer">PUBLIC TRANSPORT SMART SECURITY • Academic Demonstration Prototype • Sample data only</div>
+</main>
+</div>
+</div>
+<div class="modal-backdrop" id="emergencyModal"><div class="modal"><h3>🚨 Emergency Assistance</h3><p>If there is immediate danger, call the appropriate emergency service. This demo cannot place calls automatically.</p><div class="modal-actions"><a class="btn danger" href="tel:112" style="text-decoration:none">Call 112</a><a class="btn" href="tel:181" style="background:#fff0f1;color:#c32c3d;text-decoration:none">Women Helpline 181</a><button class="btn close" onclick="closeEmergency()">Close</button></div></div></div>
+<script>
+const buses=[
+ {no:"101",from:"Dankaur",to:"Noida Sector 18",platform:"A1",time:"5 min",mins:5},
+ {no:"205",from:"Dankaur",to:"Greater Noida",platform:"B2",time:"12 min",mins:12},
+ {no:"615",from:"Noida",to:"Delhi / Connaught Place",platform:"C1",time:"8 min",mins:8},
+ {no:"330",from:"Dankaur",to:"Pari Chowk",platform:"A2",time:"18 min",mins:18},
+ {no:"420",from:"Greater Noida",to:"Knowledge Park",platform:"B1",time:"10 min",mins:10},
+ {no:"510",from:"Noida",to:"Botanical Garden",platform:"C2",time:"15 min",mins:15}
+];
+const ads=[
+ {title:"Travel Smart.<br>Travel Safe.",sub:"Public transport for everyone.",bg:"linear-gradient(120deg,#f8c66a,#ef865b)",label:"SMART CITY PARTNER"},
+ {title:"Your City.<br>Your Future.",sub:"Choose cleaner public transport.",bg:"linear-gradient(120deg,#75e0cb,#39a5bc)",label:"GREEN MOBILITY"},
+ {title:"Stay Alert.<br>Stay Safe.",sub:"Keep your belongings secure.",bg:"linear-gradient(120deg,#9bb9f4,#7b83d7)",label:"PUBLIC SERVICE MESSAGE"}
+];
+let adIndex=0, lang="en";
+const $=id=>document.getElementById(id);
+function renderBuses(target){$(target).innerHTML=buses.map(b=>`<div class="bus-row"><div class="bus-no">${b.no}</div><div class="bus-info"><strong>${b.from} → ${b.to}</strong><small>Platform ${b.platform} • Route ${b.no}</small></div><div class="arrival"><strong>${b.time}</strong><small>estimated</small></div></div>`).join("");}
+renderBuses("miniBusList");renderBuses("allBusList");
+function switchView(name){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(name).classList.add("active");document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));window.scrollTo({top:0,behavior:"smooth"});$("modeStat").textContent=name==="advertising"?"AD MODE":"HELP MODE";}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
+function searchBus(){let q=$("routeSearch").value.trim().toLowerCase();let found=buses.filter(b=>(b.no+" "+b.from+" "+b.to+" "+b.platform).toLowerCase().includes(q));let el=$("routeResults");el.className="route-result show";el.innerHTML=q?(found.length?found.map(b=>`<b>Bus ${b.no}</b> — ${b.from} to ${b.to}<br>Platform: <b>${b.platform}</b> | Demo arrival: <b>${b.time}</b>`).join("<hr>"):"No matching sample route found. Try Noida, Delhi, Dankaur or 101."):"Please enter a destination or bus number.";}
+$("routeSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchBus()});
+function botReply(q){let s=q.toLowerCase();
+ if(/hello|hi\b|namaste|नमस्ते|हेलो/.test(s))return "Namaste! Welcome to Public Transport Smart Security. Ask me about buses, routes, platforms or emergency help.";
+ if(/emergency|help me|danger|police|ambulance|सहायता|आपात|खतरा/.test(s))return "For an immediate emergency in India, call 112. Women in distress can try 181 (state availability may vary). Please move to a safe place and contact bus-stand staff. This demo cannot send an alert automatically.";
+ if(/hindi|language|भाषा|हिंदी/.test(s))return "Use the हिन्दी / English button in the top bar to switch the interface language. You can type Hindi questions here too.";
+ if(/time|arrival|next bus|when|कब|समय|आने/.test(s)){let b=[...buses].sort((a,b)=>a.mins-b.mins)[0];return `According to the sample demo schedule, the next listed bus is ${b.no} towards ${b.to}, from platform ${b.platform}, estimated in ${b.time}. This is sample data, not a live GPS update.`;}
+ if(/platform|स्टैंड|प्लेटफॉर्म/.test(s)){let b=buses.find(x=>s.includes(x.no))||buses[0];return `For sample bus ${b.no} towards ${b.to}, please go to platform ${b.platform}. Please confirm with official staff in a real journey.`;}
+ if(/route|bus|noida|delhi|greater|dankaur|pari chowk|सेक्टर|बस/.test(s)){let b=buses.find(x=>(x.no+" "+x.to+" "+x.from).toLowerCase().split(" ").some(w=>w.length>3&&s.includes(w)));if(!b)b=buses[0];return `I found a matching sample route: Bus ${b.no}, ${b.from} → ${b.to}. Platform ${b.platform}; estimated arrival ${b.time}. Search the Bus & Routes page for all sample routes. Actual live data is not connected.`;}
+ if(/advert|hoarding|ad\b|विज्ञापन/.test(s))return "The Digital Hoarding module displays rotating advertisements and public-service messages when idle. Safety and passenger-support messages have priority over advertisements.";
+ return "I can help with bus routes, arrival estimates, platforms, Hindi/English language support and emergency information. Try asking: 'Which bus goes to Noida?' or 'How can I get emergency help?'";
+}
+function addMessage(container,txt,type){let d=document.createElement("div");d.className="bubble "+type;d.textContent=txt;$(container).appendChild(d);$(container).scrollTop=$(container).scrollHeight;}
+function ask(container,input){let q=$(input).value.trim();if(!q)return;addMessage(container,q,"user");$(input).value="";setTimeout(()=>addMessage(container,botReply(q),"bot"),220);}
+$("sendBtn").onclick=()=>ask("chatWindow","chatInput");$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")ask("chatWindow","chatInput")});
+$("bigSend").onclick=()=>ask("bigChat","bigInput");$("bigInput").addEventListener("keydown",e=>{if(e.key==="Enter")ask("bigChat","bigInput")});
+function quickAsk(q){$("chatInput").value=q;ask("chatWindow","chatInput")}
+function bigAsk(q){$("bigInput").value=q;ask("bigChat","bigInput")}
+function speechTo(inputId){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Voice recognition is not supported in this browser. Try Google Chrome and allow microphone access.");return;}let r=new SR();r.lang=lang==="hi"?"hi-IN":"en-IN";r.onresult=e=>{$(inputId).value=e.results[0][0].transcript;};r.onerror=()=>alert("Microphone permission or speech recognition is unavailable. You can type your question instead.");r.start();}
+$("micBtn").onclick=()=>speechTo("chatInput");$("bigMic").onclick=()=>speechTo("bigInput");
+$("languageBtn").onclick=()=>{lang=lang==="en"?"hi":"en";document.body.className="lang-"+lang;};
+function renderAd(){let a=ads[adIndex];let markup=`<div style="font-size:10px;letter-spacing:2px">${a.label}</div><h2 style="font-size:30px;margin:12px 0">${a.title}</h2><p style="font-size:13px">${a.sub}</p>`;$("largeAd").style.background=a.bg;$("largeAd").innerHTML=markup;$("adDisplay").style.background=a.bg;$("adDisplay").innerHTML=`<small>${a.label}</small><strong>${a.title}</strong><small>${a.sub}</small>`;$("adCount").textContent=String(adIndex+1).padStart(2,"0")+" / 03";}
+function nextAd(){adIndex=(adIndex+1)%ads.length;renderAd()}
+function showPublicMessage(){adIndex=2;renderAd();alert("Public-service message displayed. Safety information takes priority over commercial advertising.");}
+setInterval(nextAd,9000);
+function tick(){let d=new Date();$("topClock").textContent=d.toLocaleTimeString("en-IN");$("fullDate").textContent=d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"})+" • "+d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});}
+tick();setInterval(tick,1000);
+function openEmergency(){$("emergencyModal").classList.add("show")}function closeEmergency(){$("emergencyModal").classList.remove("show")}
+$("emergencyModal").addEventListener("click",e=>{if(e.target===$("emergencyModal"))closeEmergency()});
+renderAd();
+</script>
+</body>
+</html>
